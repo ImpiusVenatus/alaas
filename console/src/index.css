@@ -1,0 +1,155 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #0f1419;
+  color: #e7ecf3;
+}
+
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+h1 {
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.card {
+  background: #1a2332;
+  border: 1px solid #2a3544;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+input, select, button {
+  font: inherit;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid #2a3544;
+  background: #0f1419;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+button.secondary {
+  background: #374151;
+  border-color: #374151;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.filters {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.5rem;
+  border-bottom: 1px solid #2a3544;
+}
+
+.ok { color: #22c55e; }
+.fail { color: #ef4444; }
+
+.login-form {
+  max-width: 400px;
+  margin: 4rem auto;
+}
+
+.login-form label {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.login-form input {
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.demo-intro {
+  margin-bottom: 1.5rem;
+  color: #94a3b8;
+  line-height: 1.5;
+}
+
+.demo-step {
+  margin-bottom: 1rem;
+}
+
+.demo-step h3 {
+  margin-top: 0;
+}
+
+.demo-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.tamper-panel {
+  border-color: #92400e;
+}
+
+.tamper-panel h4 {
+  margin-bottom: 0.25rem;
+}
+
+.demo-hint {
+  font-size: 0.875rem;
+  color: #94a3b8;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.export-editor {
+  width: 100%;
+  margin: 0.75rem 0;
+  font-family: ui-monospace, monospace;
+  font-size: 0.8rem;
+  background: #0f1419;
+  color: #e7ecf3;
+  border: 1px solid #2a3544;
+  border-radius: 6px;
+  padding: 0.75rem;
+  resize: vertical;
+}
+
+code {
+  font-family: ui-monospace, monospace;
+  font-size: 0.85em;
+  background: #0f1419;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
