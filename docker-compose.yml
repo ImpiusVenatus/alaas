@@ -1,0 +1,68 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: auditlog_admin
+      POSTGRES_PASSWORD: auditlog_admin
+      POSTGRES_DB: auditlog
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U auditlog_admin -d auditlog"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  migrate:
+    build:
+      context: ./engine
+      dockerfile: Dockerfile
+    environment:
+      DATABASE_URL: postgresql://auditlog_admin:auditlog_admin@postgres:5432/auditlog
+    command: alembic upgrade head
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  engine:
+    build:
+      context: ./engine
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      DATABASE_URL: postgresql+asyncpg://auditlog_engine:auditlog_engine@postgres:5432/auditlog
+      STORAGE_BACKEND: postgres
+      SIGNING_KEY_PATH: /data/signing_key.pem
+      SEAL_EXPORT_PATH: /data/seals.jsonl
+      CORS_ORIGINS: '["http://localhost:5173","http://localhost:3000"]'
+    volumes:
+      - engine_data:/data
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  console:
+    build:
+      context: ./console
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_URL: http://localhost:8080
+    depends_on:
+      engine:
+        condition: service_healthy
+    profiles:
+      - console
+
+volumes:
+  pgdata:
+  engine_data:
